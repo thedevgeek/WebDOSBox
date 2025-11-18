@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebDOSbox - Play Classic DOS Games in Your Browser</title>
+    
+    <!-- Bootstrap 3.3.7 -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <!-- Bootstrap.386 Theme -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap.386/1.0.0/css/bootstrap.386.min.css">
+    <!-- js-dos CSS -->
+    <link rel="stylesheet" href="lib/js-dos.css">
+    
+    <style>
+        body {
+            padding-top: 70px;
+            background: #000084;
+        }
+        .hero {
+            text-align: center;
+            padding: 50px 0;
+            background: #000;
+            color: #00ff00;
+            border: 2px solid #00ff00;
+            margin-bottom: 30px;
+        }
+        .game-container {
+            background: #000;
+            padding: 20px;
+            border: 2px solid #00ff00;
+            margin: 20px 0;
+        }
+        .game-card {
+            background: #c0c0c0 !important;
+            border: 3px solid #000 !important;
+            box-shadow: 3px 3px 0 #000;
+            min-height: 280px;
+            transition: all 0.2s;
+            margin-bottom: 20px;
+        }
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 5px 5px 0 #000;
+        }
+        #dosbox-container {
+            width: 100%;
+            max-width: 100%;
+            height: 0;
+            padding-bottom: 75%; /* 4:3 aspect ratio */
+            position: relative;
+            background: #000;
+            border: 2px solid #00ff00;
+            overflow: hidden;
+        }
+        #dosbox-container.active {
+            height: 600px;
+            padding-bottom: 0;
+        }
+        #dosbox-container > * {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        #status {
+            margin: 20px 0;
+            padding: 15px;
+            text-align: center;
+        }
+        .game-info {
+            background: #000;
+            color: #00ff00;
+            padding: 20px;
+            border: 2px solid #00ff00;
+            margin: 20px 0;
+        }
+        .game-select {
+            font-weight: bold !important;
+            font-size: 16px !important;
+        }
+        @media (max-width: 768px) {
+            #dosbox-container.active {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="#">WebDOSbox</a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="active"><a href="#home">Home</a></li>
+                    <li><a href="#games">Games</a></li>
+                    <li><a href="#play">Play</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section id="home">
+            <div class="hero">
+                <h1>🎮 WebDOSbox</h1>
+                <p class="lead">Experience Classic DOS Gaming in Your Browser</p>
+                <p>Powered by js-dos 8.3.20 | No Installation Required</p>
+            </div>
+        </section>
+
+        <!-- Game Selection Section -->
+        <section id="games">
+            <div class="game-container">
+                <h2 style="color: #00ff00; text-align: center; margin-bottom: 30px;">
+                    ▶ SELECT A GAME TO PLAY
+                </h2>
+                <div class="row" id="game-buttons">
+                    <!-- DIGGER -->
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="well text-center game-card">
+                            <h3 style="color: #5cb85c; font-weight: bold; margin-top: 0;">💎 DIGGER 💎</h3>
+                            <p style="font-size: 14px; margin: 10px 0;">
+                                <strong>Classic Arcade Action</strong><br>
+                                <span style="color: #666;">Windmill Software (1983)</span>
+                            </p>
+                            <button class="btn btn-success btn-lg btn-block game-select" data-game="games/doom.jsdos" data-name="DIGGER">
+                                <span class="glyphicon glyphicon-play"></span> PLAY DIGGER
+                            </button>
+                            <p style="font-size: 11px; color: #666; margin-top: 10px;">
+                                Press F1 to start • Arrow keys to move • Space to shoot
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- DOOM -->
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="well text-center game-card">
+                            <h3 style="color: #d9534f; font-weight: bold; margin-top: 0;">🔥 DOOM 🔥</h3>
+                            <p style="font-size: 14px; margin: 10px 0;">
+                                <strong>Legendary FPS Classic</strong><br>
+                                <span style="color: #666;">ID Software (1993)</span>
+                            </p>
+                            <button class="btn btn-danger btn-lg btn-block game-select" data-game="games/doom_actual.jsdos" data-name="DOOM">
+                                <span class="glyphicon glyphicon-play"></span> PLAY DOOM
+                            </button>
+                            <p style="font-size: 11px; color: #666; margin-top: 10px;">
+                                Arrow keys to move • Ctrl to shoot • Space for action
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- QUAKE -->
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="well text-center game-card">
+                            <h3 style="color: #f0ad4e; font-weight: bold; margin-top: 0;">⚡ QUAKE ⚡</h3>
+                            <p style="font-size: 14px; margin: 10px 0;">
+                                <strong>Revolutionary 3D FPS</strong><br>
+                                <span style="color: #666;">ID Software (1996)</span>
+                            </p>
+                            <button class="btn btn-warning btn-lg btn-block game-select" data-game="games/quake.jsdos" data-name="QUAKE">
+                                <span class="glyphicon glyphicon-play"></span> PLAY QUAKE
+                            </button>
+                            <p style="font-size: 11px; color: #666; margin-top: 10px;">
+                                WASD to move • Mouse to aim • Ctrl to shoot
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- LEISURE SUIT LARRY -->
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="well text-center game-card">
+                            <h3 style="color: #5bc0de; font-weight: bold; margin-top: 0;">🕴️ LSL 🕴️</h3>
+                            <p style="font-size: 14px; margin: 10px 0;">
+                                <strong>Adult Adventure Comedy</strong><br>
+                                <span style="color: #666;">Sierra On-Line (1987)</span>
+                            </p>
+                            <button class="btn btn-info btn-lg btn-block game-select" data-game="games/LSL1.jsdos" data-name="LEISURE SUIT LARRY">
+                                <span class="glyphicon glyphicon-play"></span> PLAY LSL
+                            </button>
+                            <p style="font-size: 11px; color: #666; margin-top: 10px;">
+                                Arrow keys to move • Type commands • F5 to save
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- JONES IN THE FAST LANE -->
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="well text-center game-card">
+                            <h3 style="color: #9b59b6; font-weight: bold; margin-top: 0;">🏃 JONES 🏃</h3>
+                            <p style="font-size: 14px; margin: 10px 0;">
+                                <strong>Life Simulation Game</strong><br>
+                                <span style="color: #666;">Sierra On-Line (1991)</span>
+                            </p>
+                            <button class="btn btn-primary btn-lg btn-block game-select" data-game="games/JonesInTheFastLane.jsdos" data-name="JONES IN THE FAST LANE">
+                                <span class="glyphicon glyphicon-play"></span> PLAY JONES
+                            </button>
+                            <p style="font-size: 11px; color: #666; margin-top: 10px;">
+                                Mouse to click • Build career • Beat opponents
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- OREGON TRAIL -->
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="well text-center game-card">
+                            <h3 style="color: #8b4513; font-weight: bold; margin-top: 0;">🐂 OREGON 🐂</h3>
+                            <p style="font-size: 14px; margin: 10px 0;">
+                                <strong>Educational Adventure</strong><br>
+                                <span style="color: #666;">MECC (1985)</span>
+                            </p>
+                            <button class="btn btn-default btn-lg btn-block game-select" data-game="games/OregonTrail.jsdos" data-name="OREGON TRAIL" style="background: #8b4513; color: white; border-color: #8b4513;">
+                                <span class="glyphicon glyphicon-play"></span> PLAY OREGON
+                            </button>
+                            <p style="font-size: 11px; color: #666; margin-top: 10px;">
+                                Type commands • Hunt for food • Survive the journey
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- ZORK I -->
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="well text-center game-card">
+                            <h3 style="color: #34495e; font-weight: bold; margin-top: 0;">🏰 ZORK 🏰</h3>
+                            <p style="font-size: 14px; margin: 10px 0;">
+                                <strong>Text Adventure Classic</strong><br>
+                                <span style="color: #666;">Infocom (1980)</span>
+                            </p>
+                            <button class="btn btn-default btn-lg btn-block game-select" data-game="games/Zork1.jsdos" data-name="ZORK I" style="background: #34495e; color: white; border-color: #34495e;">
+                                <span class="glyphicon glyphicon-play"></span> PLAY ZORK
+                            </button>
+                            <p style="font-size: 11px; color: #666; margin-top: 10px;">
+                                Type commands • Explore dungeon • Solve puzzles
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Player Section -->
+        <section id="play">
+            <div class="game-container">
+                <h2 id="current-game-title" style="color: #00ff00; text-align: center;">Game Player</h2>
+                
+                <div id="status" class="alert alert-info" style="display: none;">
+                    Ready to play!
+                </div>
+
+                <!-- DOSBox Container -->
+                <div id="dosbox-container"></div>
+
+                <!-- Game Info -->
+                <div class="game-info" style="margin-top: 20px;">
+                    <h4 style="color: #00ff00;">🎮 Controls & Tips:</h4>
+                    <ul style="color: #00ff00;">
+                        <li><kbd>Arrow Keys</kbd> or <kbd>WASD</kbd> - Movement</li>
+                        <li><kbd>Ctrl</kbd> - Fire/Action</li>
+                        <li><kbd>Alt</kbd> - Jump/Secondary Action</li>
+                        <li><kbd>Space</kbd> - Use/Open</li>
+                        <li><kbd>ESC</kbd> - Exit/Menu</li>
+                        <li><strong>Tip:</strong> Click on the game window to capture keyboard/mouse</li>
+                        <li><strong>Tip:</strong> Press ESC to release mouse cursor</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" style="margin-top: 40px;">
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <h3 class="panel-title">About WebDOSbox</h3>
+                </div>
+                <div class="panel-body">
+                    <p><strong>WebDOSbox</strong> brings classic DOS games directly to your browser using the power of modern web technologies.</p>
+                    
+                    <h4>Featured Games:</h4>
+                    <ul>
+                        <li><strong>DIGGER</strong> - A Dig Dug-style arcade classic from 1983</li>
+                        <li><strong>DOOM</strong> - The game that defined the FPS genre</li>
+                        <li><strong>QUAKE</strong> - Revolutionary full 3D first-person shooter</li>
+                        <li><strong>LEISURE SUIT LARRY</strong> - Sierra's classic adult adventure comedy</li>
+                        <li><strong>JONES IN THE FAST LANE</strong> - Life simulation board game</li>
+                        <li><strong>OREGON TRAIL</strong> - Historical education adventure game</li>
+                        <li><strong>ZORK I</strong> - Interactive fiction masterpiece</li>
+                    </ul>
+
+                    <h4>Features:</h4>
+                    <ul>
+                        <li>🎮 Play classic DOS games without installation</li>
+                        <li>🌐 Works on any modern browser</li>
+                        <li>📱 Mobile device support</li>
+                        <li>🔧 Powered by js-dos 8.3.20 and DOSBox-X emulator</li>
+                        <li>🎨 Retro Bootstrap.386 interface</li>
+                    </ul>
+
+                    <h4>Technology:</h4>
+                    <ul>
+                        <li><strong>js-dos 8.3.20</strong> - Modern JavaScript DOS emulator</li>
+                        <li><strong>DOSBox-X</strong> - Enhanced DOSBox emulation backend</li>
+                        <li><strong>Bootstrap.386</strong> - Retro 1980s-style theme</li>
+                        <li><strong>WebAssembly</strong> - High-performance emulation</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: #000; color: #00ff00; text-align: center; padding: 20px; margin-top: 40px; border-top: 2px solid #00ff00;">
+        <p>WebDOSbox © 2025 | Powered by <a href="https://js-dos.com" style="color: #00ff00;">js-dos</a></p>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <!-- js-dos 8.x -->
+    <script src="lib/js-dos.js"></script>
+
+    <script>
+        let dosInstance = null;
+        let isInitialized = false;
+        let currentGameUrl = '';
+        let currentGameName = '';
+        
+        function updateStatus(message, type = 'info') {
+            const statusEl = document.getElementById('status');
+            if (statusEl) {
+                statusEl.style.display = 'block';
+                statusEl.className = 'alert alert-' + type;
+                statusEl.textContent = message;
+            }
+            console.log('[WebDOSbox]', message);
+        }
+        
+        function initializeGame(gameUrl, gameName) {
+            // Stop any existing instance
+            if (dosInstance) {
+                try {
+                    dosInstance.stop();
+                } catch(e) {
+                    console.log('Error stopping previous instance:', e);
+                }
+                dosInstance = null;
+                isInitialized = false;
+            }
+            
+            currentGameUrl = gameUrl;
+            currentGameName = gameName;
+            
+            // Update title
+            const titleEl = document.getElementById('current-game-title');
+            if (titleEl) {
+                titleEl.textContent = '🎮 Playing: ' + gameName;
+            }
+            
+            // Scroll to play section
+            document.getElementById('play').scrollIntoView({ behavior: 'smooth' });
+            
+            try {
+                updateStatus('Initializing ' + gameName + '... Please wait.', 'info');
+                
+                // Activate the container
+                const container = document.getElementById('dosbox-container');
+                container.classList.add('active');
+                container.innerHTML = ''; // Clear any previous content
+                
+                // Create js-dos 8 instance
+                console.log('[WebDOSbox] Creating Dos instance for:', gameUrl);
+                
+                dosInstance = Dos(container, {
+                    url: gameUrl,
+                    dosboxConf: 'games/system-dos7.1-v1.jsdos',
+                    workerThread: false
+                });
+                
+                isInitialized = true;
+                updateStatus('🎮 ' + gameName + ' is loading! Game will start automatically.', 'success');
+                console.log('[WebDOSbox] Dos instance created successfully');
+                
+            } catch (error) {
+                updateStatus('Error loading ' + gameName + ': ' + error.message, 'danger');
+                console.error('[WebDOSbox] Error:', error);
+                isInitialized = false;
+                
+                // Deactivate container
+                const container = document.getElementById('dosbox-container');
+                container.classList.remove('active');
+            }
+        }
+        
+        // Setup game selection buttons
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('[WebDOSbox] Page loaded');
+            
+            // Add click handlers to all game select buttons
+            const gameButtons = document.querySelectorAll('.game-select');
+            gameButtons.forEach(function(button) {
+                button.addEventListener('click', function() {
+                    const gameUrl = this.getAttribute('data-game');
+                    const gameName = this.getAttribute('data-name');
+                    console.log('[WebDOSbox] Loading game:', gameName, gameUrl);
+                    initializeGame(gameUrl, gameName);
+                });
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetElement = document.querySelector(this.getAttribute('href'));
+                    if (targetElement) {
+                        const y = targetElement.getBoundingClientRect().top + window.pageYOffset - 70;
+                        window.scrollTo({ top: y, behavior: 'smooth' });
+                    }
+                });
+            });
+            
+            updateStatus('Ready! Select a game above to start playing.', 'success');
+        });
+    </script>
+</body>
+</html>

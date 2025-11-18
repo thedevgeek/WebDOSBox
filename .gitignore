@@ -1,0 +1,42 @@
+# WebDOSbox .gitignore
+
+# Games directory - don't commit potentially copyrighted games
+games/*.zip
+games/*.jsdos
+
+# Keep the directory structure
+!games/.gitkeep
+
+# Log files
+*.log
+logs/
+
+# Nginx files
+*.pid
+*.lock
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Environment files
+.env
+.env.local
